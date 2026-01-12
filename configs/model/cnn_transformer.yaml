@@ -1,0 +1,40 @@
+# CNN + Transformer (no multi-modal or attention)
+
+defaults:
+  - default
+
+name: "cnn_transformer"
+
+# CNN Front-end
+cnn:
+  channels: [64, 128, 256]
+  kernel_sizes: [7, 5, 3]
+  pooling_sizes: [2, 2, 2]
+  dropout: 0.3
+  batch_norm: true
+
+# Transformer Encoder
+transformer:
+  d_model: 256              # Must match last CNN channel
+  nhead: 8                  # Number of attention heads
+  num_layers: 4             # Number of transformer layers
+  dim_feedforward: 1024     # FFN hidden dimension (4x d_model)
+  dropout: 0.1
+  activation: "gelu"
+  use_cls_token: true       # Use [CLS] token for classification
+
+# Positional Encoding
+positional_encoding:
+  type: "learnable"  # or "sinusoidal"
+  dropout: 0.1
+
+# Classification Head
+classifier:
+  hidden_dims: []     # Empty = direct linear layer from d_model to n_classes
+  dropout: 0.3
+
+# Features
+use_transformer: true
+use_frequency_branch: false
+use_spatial_attention: false
+use_multiscale: false

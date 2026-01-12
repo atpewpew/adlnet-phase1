@@ -1,0 +1,85 @@
+# Full model with ALL three novel techniques
+
+defaults:
+  - default
+
+name: "multimodal_full"
+
+# ========================================
+# NOVEL TECHNIQUE 1: Multi-Modal (Time + Frequency)
+# ========================================
+use_frequency_branch: true
+
+frequency:
+  # STFT parameters
+  n_fft: 128
+  hop_length: 32
+  win_length: 64
+  window: "hann"
+  
+  # 2D CNN for spectrogram
+  channels: [64, 128, 256]
+  kernel_sizes: [[3, 3], [3, 3], [3, 3]]
+  pooling_sizes: [[2, 2], [2, 2], [1, 1]]
+  dropout: 0.3
+
+# Fusion strategy
+fusion:
+  type: "concatenate"  # concatenate, attention, or adaptive
+  reduction_dim: 256   # If concatenate, reduce back to this dimension
+
+# ========================================
+# NOVEL TECHNIQUE 2: Spatial Attention
+# ========================================
+use_spatial_attention: true
+
+spatial_attention:
+  type: "squeeze_excitation"  # or "channel_attention"
+  reduction_ratio: 16
+  location: "input"  # input, all_cnn_blocks, or end_of_cnn
+
+# ========================================
+# NOVEL TECHNIQUE 3: Multi-Scale Temporal
+# ========================================
+use_multiscale: true
+
+multiscale:
+  type: "inception"  # inception or dilated
+  kernel_sizes: [3, 7, 11]  # For inception
+  # dilation_rates: [1, 2, 4, 8]  # For dilated (if using that instead)
+  location: "first_block"  # first_block, all_blocks, or specific
+
+# ========================================
+# Time-Domain CNN (same as before)
+# ========================================
+cnn:
+  channels: [64, 128, 256]
+  kernel_sizes: [7, 5, 3]  # Will be replaced by multiscale in first block if enabled
+  pooling_sizes: [2, 2, 2]
+  dropout: 0.3
+  batch_norm: true
+
+# ========================================
+# Transformer
+# ========================================
+use_transformer: true
+
+transformer:
+  d_model: 256
+  nhead: 8
+  num_layers: 4
+  dim_feedforward: 1024
+  dropout: 0.1
+  activation: "gelu"
+  use_cls_token: true
+
+positional_encoding:
+  type: "learnable"
+  dropout: 0.1
+
+# ========================================
+# Classification Head
+# ========================================
+classifier:
+  hidden_dims: []
+  dropout: 0.3

@@ -1,0 +1,33 @@
+# Main configuration file - composes all other configs
+# Change test subject via command line: python scripts/train.py dataset=emaha_db1_loso dataset.test_subject_id=10
+defaults:
+  - dataset: emaha_db1_loso     # Which dataset to use emaha_db1 (LOSO variant) or emaha_db4 
+  - model: full_multimodal      # Which model architecture
+  - training: full              # Training hyperparameters
+  - _self_                      # Override order
+
+# Experiment metadata
+experiment:
+  name: "DB1_LOSO_full_multimodal_experiment"
+  tags: ["phase1", "LOSO", "full_multimodal", "EMAHA-DB1"]
+  notes: "LOSO baseline with all three novel techniques DB1"
+
+# Paths
+paths:
+  data_root: "${hydra:runtime.cwd}/../data"
+  experiments_root: "${hydra:runtime.cwd}/experiments"
+  
+# Weights & Biases
+wandb:
+  enabled: false
+  project: "emg-foundation-model"
+  entity: null  # Set to your W&B username or leave null
+  mode: "disabled"  # online, offline, or disabled
+
+# Reproducibility
+seed: 42
+
+# Hardware
+device: "cuda"  # cuda or cpu
+num_workers: 0  # DataLoader workers
+pin_memory: true

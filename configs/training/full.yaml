@@ -1,0 +1,64 @@
+# # Full training configuration
+
+# defaults:
+#   - default
+
+# optimizer:
+#   lr: 5e-4  # Slightly conservative
+#   weight_decay: 0.01
+
+# scheduler:
+#   type: "cosine_warmup"
+#   warmup_epochs: 5 # 10
+#   min_lr: 1e-6
+
+# loss:
+#   type: "cross_entropy"
+#   label_smoothing: 0.1
+
+# epochs: 20 # Extended training duration 200 epochs
+
+
+# early_stopping:
+#   enabled: true
+#   patience: 4 # 30
+#   monitor: "val_loss"
+
+# checkpoint:
+#   save_best: true
+#   save_last: true
+#   save_interval: 3 # 10
+
+
+################################
+# Full training configuration
+
+defaults:
+  - default
+
+optimizer:
+  lr: 5e-4
+  weight_decay: 0.01
+
+scheduler:
+  type: "cosine"  # CHANGE: Use a simpler, longer cosine schedule
+  T_max: 150       # CHANGE: Set a long cycle, e.g., 150 epochs
+  eta_min: 1e-6    # Optional: can remove warmup for simplicity
+
+loss:
+  type: "label_smoothing" # Keep this for now, it's a good regularizer
+  label_smoothing: 0.1
+
+epochs: 200 # CHANGE: Train for a long time and let early stopping work
+
+early_stopping:
+  enabled: true
+  patience: 20 # CHANGE: Much more patience
+  monitor: "val_loss"
+
+checkpoint:
+  save_best: true
+  save_last: true
+  save_interval: 10
+  monitor: "val_loss"
+  mode: "min"

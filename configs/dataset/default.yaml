@@ -1,0 +1,25 @@
+# Default dataset configuration (base template)
+
+name: "generic_emg"
+n_channels: 8
+n_classes: 10
+sampling_rate: 1000
+window_size: 200  # Number of samples
+
+# Data augmentation
+augmentation:
+  enabled: true
+  channel_masking:
+    enabled: true
+    mask_prob: 0.15  # 15% chance to mask each channel
+  noise_injection:
+    enabled: false
+    noise_std: 0.01
+  magnitude_scaling:
+    enabled: false
+    scale_range: [0.9, 1.1]
+
+# Data loading
+batch_size: 64
+shuffle_train: true
+shuffle_test: false

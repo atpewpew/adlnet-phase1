@@ -1,0 +1,42 @@
+# EMAHA-DB4 specific configuration for standardized data
+
+defaults:
+  - default
+
+name: "EMAHA-DB4"
+n_channels: 5
+n_classes: 8
+sampling_rate: 2000
+window_size: 1000 # Standardized to 500ms @ 2000Hz
+
+# --- Data Loading Specifics for STANDARD data ---
+processed_path: "processed/EMAHA-DB4" # Point to the new directory
+train_file: "train.npz"
+test_file: "test.npz"
+stats_file: "preprocessing_stats.npz"
+
+# We don't need key_mapping anymore as keys are now standard
+# key_mapping:
+#   data: "X"
+#   labels: "y"
+
+# Data augmentation
+augmentation:
+  enabled: true
+  channel_masking:
+    enabled: true
+    mask_prob: 0.15
+
+# Batch size - can be larger for DB4 as it's a smaller problem
+batch_size: 128
+
+# Class names
+class_names:
+  - "Lifting_bottle"
+  - "PhoneToEar"
+  - "PullingTable"
+  - "PushingTable"
+  - "PuttingGlasses"
+  - "TVRemote"
+  - "Waving"
+  - "Zipper"

@@ -1,0 +1,15 @@
+# Ablation: Remove spatial attention
+
+defaults:
+  - /dataset: emaha_db1
+  - /model: full_multimodal
+  - /training: full
+  - _self_
+
+experiment:
+  name: "ablation_no_attention"
+  tags: ["ablation", "no_spatial_attention"]
+  notes: "Remove spatial attention (SE blocks)"
+
+model:
+  use_spatial_attention: false

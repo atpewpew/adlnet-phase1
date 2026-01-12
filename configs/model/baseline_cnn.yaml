@@ -1,0 +1,25 @@
+# Simple CNN baseline (no Transformer, no novel techniques)
+
+defaults:
+  - default
+
+name: "baseline_cnn"
+
+# CNN Configuration
+cnn:
+  channels: [64, 128, 256]  # Number of filters per block
+  kernel_sizes: [7, 5, 3]   # Kernel size per block
+  pooling_sizes: [2, 2, 2]  # Pooling size per block
+  dropout: 0.3
+  batch_norm: true
+
+# Classification Head
+classifier:
+  hidden_dims: [128]  # MLP hidden dimensions
+  dropout: 0.5
+
+# No advanced features
+use_transformer: false
+use_frequency_branch: false
+use_spatial_attention: false
+use_multiscale: false

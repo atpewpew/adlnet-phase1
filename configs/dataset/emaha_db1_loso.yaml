@@ -1,0 +1,70 @@
+# EMAHA-DB1 LOSO (Leave-One-Subject-Out) configuration
+# Uses freshly preprocessed LOSO data with per-window MinMax normalization
+
+defaults:
+  - default
+
+name: "EMAHA-DB1-LOSO"
+n_channels: 5
+n_classes: 21  # A0-A20 (including rest, but rest phase excluded in preprocessing)
+sampling_rate: 2000
+window_size: 1000    # 500ms at 2000Hz = 1000 samples
+
+# LOSO split mode
+split_mode: "loso_fresh"  # Use freshly preprocessed LOSO data
+test_subject_id: 25       # Subject held out for testing
+
+# Paths (relative to data_root)
+# Note: This path should match the output of preprocess_emaha_db1_loso.py
+processed_path: "processed/EMAHA-DB1-LOSO-S25"
+train_file: "train.npz"
+test_file: "test.npz"
+stats_file: "preprocessing_stats.npz"
+
+# Class information (same as trial-based)
+class_names:
+  - "A0_Rest"
+  - "A1_Tossing_Coin"
+  - "A2_Finger_Snapping"
+  - "A3_Pull_Drawer_Empty_Post"
+  - "A4_Pull_Drawer_Weight_Post"
+  - "A5_Pull_Drawer_Empty_Ant"
+  - "A6_Pull_Drawer_Weight_Ant"
+  - "A7_Push_Drawer_Empty_Post"
+  - "A8_Push_Drawer_Weight_Post"
+  - "A9_Clasping_Hands"
+  - "A10_Hand_Clapping"
+  - "A11_Grasp_Water_Bottle"
+  - "A12_Grasp_Hammer"
+  - "A13_Grasp_Saw"
+  - "A14_Writing_Pen"
+  - "A15_Writing_Marker"
+  - "A16_Lift_Bucket"
+  - "A17_Typing_Keyboard"
+  - "A18_Drinking_Cup"
+  - "A19_Phone_Call"
+  - "A20_Grasp_Book"
+
+# Channel information (same as trial-based)
+channel_names:
+  - "Chan_1"  # BR_Brachio_Radialis
+  - "Chan_2"  # FCR_Flexor_Carpi_Radialis
+  - "Chan_3"  # FCU_Flexor_Carpi_Ulnaris
+  - "Chan_4"  # BB_Biceps_Brachii
+  - "Chan_5"  # APB_Abductor_Pollicis_Brevis
+
+# Data loading
+batch_size: 128
+
+# Data augmentation (same as default)
+augmentation:
+  enabled: true
+  channel_masking:
+    enabled: true
+    mask_prob: 0.15
+  noise_injection:
+    enabled: false
+    noise_std: 0.01
+  magnitude_scaling:
+    enabled: false
+    scale_range: [0.9, 1.1]

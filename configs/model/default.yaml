@@ -1,0 +1,14 @@
+# Default model configuration
+
+name: "base_model"
+
+# Input/Output
+n_channels: ${dataset.n_channels}  # Inherit from dataset
+n_classes: ${dataset.n_classes}
+input_length: ${dataset.window_size}
+
+# Architecture components (all disabled by default)
+use_transformer: false
+use_frequency_branch: false
+use_spatial_attention: false
+use_multiscale: false

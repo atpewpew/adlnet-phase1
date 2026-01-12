@@ -1,0 +1,15 @@
+# Ablation: Remove multi-scale convolutions
+
+defaults:
+  - /dataset: emaha_db1
+  - /model: full_multimodal
+  - /training: full
+  - _self_
+
+experiment:
+  name: "ablation_no_multiscale"
+  tags: ["ablation", "no_multiscale"]
+  notes: "Remove multi-scale inception blocks"
+
+model:
+  use_multiscale: false

@@ -1,0 +1,17 @@
+# Complete baseline experiment with all techniques
+
+defaults:
+  - /dataset: emaha_db1
+  - /model: full_multimodal
+  - /training: full
+  - _self_
+
+experiment:
+  name: "baseline_full_model"
+  tags: ["baseline", "all_techniques"]
+  notes: "Full model with multi-modal, attention, and multi-scale"
+
+# Override specific settings if needed
+# model:
+#   transformer:
+#     num_layers: 6  # Example override

@@ -1,0 +1,16 @@
+# Ablation: Remove frequency branch
+
+defaults:
+  - /dataset: emaha_db1
+  - /model: full_multimodal
+  - /training: full
+  - _self_
+
+experiment:
+  name: "ablation_no_frequency"
+  tags: ["ablation", "no_freq_branch"]
+  notes: "Remove multi-modal frequency branch"
+
+# Disable frequency branch
+model:
+  use_frequency_branch: false

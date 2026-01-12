@@ -1,0 +1,41 @@
+# Core Deep Learning
+torch
+torchvision
+torchaudio
+
+# Configuration Management
+hydra-core
+omegaconf
+
+# Experiment Tracking
+wandb
+
+# Data Processing
+numpy
+scipy
+pandas
+
+# Signal Processing
+PyWavelets
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Metrics & Evaluation
+scikit-learn
+
+# Progress Bars
+tqdm
+
+# Utilities
+pyyaml
+coloredlogs
+
+# Development
+black
+flake8
+pytest
+ipython
+jupyter

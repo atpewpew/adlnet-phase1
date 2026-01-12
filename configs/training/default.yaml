@@ -1,0 +1,55 @@
+# Default training configuration
+
+# Optimizer
+optimizer:
+  type: "adamw"  # adamw or sgd
+  lr: 1e-3
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  # For SGD:
+  # momentum: 0.9
+  # nesterov: true
+
+# Learning Rate Scheduler
+scheduler:
+  type: "cosine_warmup"  # cosine_warmup, step, plateau, or none
+  warmup_epochs: 10
+  warmup_start_lr: 1e-6
+  min_lr: 1e-6
+  # For step:
+  # step_size: 30
+  # gamma: 0.5
+  # For plateau:
+  # patience: 10
+  # factor: 0.5
+
+# Loss Function
+loss:
+  type: "cross_entropy"  # cross_entropy, focal, or label_smoothing
+  label_smoothing: 0.1
+  # For focal:
+  # gamma: 2.0
+  # alpha: 0.25
+
+# Regularization
+gradient_clip_norm: 1.0  # Max gradient norm, null to disable
+
+# Training Loop
+epochs: 200
+log_interval: 10  # Log every N batches
+val_interval: 1   # Validate every N epochs
+
+# Early Stopping
+early_stopping:
+  enabled: true
+  patience: 30
+  min_delta: 0.0001
+  monitor: "val_loss"  # val_loss or val_acc
+
+# Checkpointing
+checkpoint:
+  save_best: true
+  save_last: true
+  save_interval: 10  # Save every N epochs
+  monitor: "val_loss"  # Metric to monitor for best
+  mode: "min"  # min or max

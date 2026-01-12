@@ -1,0 +1,21 @@
+# Quick smoke test config (fast iteration)
+
+defaults:
+  - default
+
+optimizer:
+  lr: 1e-3
+
+scheduler:
+  type: "none"  # No scheduler for quick test
+
+epochs: 10
+log_interval: 2
+
+early_stopping:
+  enabled: false  # Don't stop early in smoke test
+
+checkpoint:
+  save_best: false
+  save_last: true
+  save_interval: 999  # Don't save intermediate
